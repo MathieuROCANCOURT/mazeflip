@@ -1,0 +1,125 @@
+\documentclass[a4paper, 30pt]{article}
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[french]{babel}
+
+\usepackage{amsmath, amssymb, latexsym}
+
+
+\usepackage{rotate}
+\usepackage{url}
+\usepackage{setspace}
+
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{proposition}{Proposition}
+\newtheorem{proof}{Proof}
+
+\author{
+  CHEVAL, Alexis\\
+  \texttt{21803396@unicaen.fr}
+  \and
+  ROCANCOURT, Mathieu\\
+  \texttt{21808635@unicaen.fr}
+  \and
+  GANOT, Constance\\
+  \texttt{21802443@unicaen.fr}
+  \and
+  AMYOT, Quentin\\
+  \texttt{21600414@unicaen.fr}
+}
+\title{Rapport du module de conception logiciel}
+\date{15 avril 2019}
+
+\begin{document}
+
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Objectif du projet}
+	
+Un jeu de labyrinthe où le joueur doit trouver la sortie plus vite qu'un ennemi. Le joueur (soumis à la gravité) peut se déplacer et le labyrinthe peut aussi être tourné. Les deux parties clef du projet résident donc dans l’implémentation d’un générateur de labyrinthes et d’un moteur physique créé avec l'aide de la librairie Pygame.
+
+\section{Fonctionnalités implémentées}
+
+	\subsection{Description des fonctionnalités }
+	
+	\begin{itemize}
+		\item Génération de la matrice du labyrinthe par un algorithme.
+		\item Résolution de ce même labyrinthe par le solveur A*.
+		\item Affichage et gestion graphique des sprites.
+		\item Affichage des écrans start, game-over et fin.
+		\item Boutons cliquables de choix du personnage.
+		\item Une caméra se déplace en fonction de la position du personnage.
+		\item Déplacement du personnage en tant que tel.
+		\item Rotation du labyrinthe à 90 degrés à droite ou à gauche.
+		\item Résolution du labyrinthe par un ennemi en temps réel (pathfinding).
+		\item Différents niveaux.
+	\end{itemize}
+	
+	\subsection{Organisation du projet }
+	Nous nous sommes attachés à développer deux classes chacun pour un maximum d'efficacité.
+	
+	Mathieu Rocancourt s'est occupé du fichier principal (main.py) ainsi que de la génération de la matrice du labyrinthe via l'algorithme adapté (grille.py). Alexis Cheval a développé l'IA de l'ennemi (ia.py) et le solveur A* (solveur.py) pour son déplacement. Constance Ganot a pris la caméra (camera.py) et les paramètres globaux (settings.py) et Quentin Amyot s'est occupé du joueur et des sprites (joueur.py et sprites.py).
+
+\section{Éléments techniques}
+
+	\subsection{Algorithmes}
+	\begin{itemize}
+		\item Génération du labyrinthe par DFS : \newline
+		
+			Le labyrinthe est généré sous la forme d'une matrice carrée grâce à un algorithme de parcours en profondeur (ou DFS, pour Depth-First Search). La classe Grille(), prenant en paramètres le nombre de lignes et de colonnes de la matrice, nous permet d'avoir comme objet un labyrinthe aléatoire sur lequel s'appuyer pour construire le niveau. Il s'agit plus précisément de dessiner un graphe de cellules autour d'un emplacement pris au hasard ou bien défini au préalable, jusqu'à ce que celui-ci forme un labyrinthe complet pouvant être utilisé et résolu plus tard par A*, une méthode de résolution heuristique.
+			
+		\item Résolution de ce même labyrinthe par A* : \newline
+		
+			A* commence sa recherche à partir de la cellule de départ du labyrinthe. Il appliquera à toutes les cellules qu'il parcourera un « coût », après  estimation de la distance qui sépare cette cellule de l'arrivée. La somme du coût et de l'évaluation représente le coût heuristique assigné au chemin menant à l'arrivée. La cellule est alors ajouté à une file d'attente prioritaire, laquelle sera utilisée afin de redessiner un graphe virtuellement, ce sera après un certain nombre d'itérations la solution du labyrinthe.
+			
+	\end{itemize}
+	
+	\subsection{Bibliothèque}
+	Utilisation de la bibliothèque Pygame et de Random.
+	
+\section{Architecture du projet}
+
+	\subsection{Diagramme des modules et des classes }
+	\vspace{10mm}
+	\includegraphics[scale=1]{Diagramme_labyrinthe_finale.png}
+
+\section{Expérimentations et usages}
+
+	\subsection{Capture d'écrans }
+	Menu du jeu avec la sélection du perso:\newline
+	\includegraphics[width=\textwidth]{capture_decrans/menu.png} \newline
+	
+	Labyrinthe avec le perso et l'ennemi: \newline
+	\includegraphics[scale=0.45]{capture_decrans/labyrinthe_avec_le_perso_et_lennemi.png} \newline
+	
+	Tourner le labyrinthe à gauche: \newline
+	\includegraphics[scale=0.45]{capture_decrans/tourner_labyrinthe_gauche.png} \newline
+	
+	Tourner le labyrinthe à droite: \newline
+	\includegraphics[scale=0.45]{capture_decrans/tourner_labyrinthe_droite.png} \newline
+	
+	Écran pour avoir perdu: \newline
+	\includegraphics[scale=0.45]{capture_decrans/game_over.png} \newline
+	
+	Écran pour avoir gagner un niveau et sprite de la sortie du labyrinthe: \newline
+	\includegraphics[scale=0.45]{capture_decrans/reussite_dun_niveau.png} \newline
+	
+	Écran pour avoir terminer le jeu(écriture nuancer du rouge vers le orange et inversement): \newline
+	\includegraphics[scale=0.45]{capture_decrans/fin_du_jeu.png} \newline
+	
+	\subsection{Mesures de performances }
+		Génération d'un labyrinthe 50x50: 2 secondes.
+
+\section{Conclusion}
+	\subsection{Récapitulatif des fonctionnalités principales }
+		Les fonctionnalités principales de notre jeu sont les niveaux, les sprites, l'intelligence artificielle de l'ennemi et l'affichage global du labyrinthe.
+	
+	\subsection{Propositions d’améliorations }
+		Nos propositions d'améliorations sur le jeu sont de faire un mode multijoueur, une IA plus perfectionnée, gérer le score.
+
+\end{document}
