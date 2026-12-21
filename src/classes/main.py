@@ -4,12 +4,8 @@
 import pygame
 import random
 
-from settings import DIMENSIONS_ECRAN, PATH, TAILLE_BLOC
-import camera
-import ia
-import joueur
-import sprites
-import grille
+from classes.settings import DIMENSIONS_ECRAN, PATH, TAILLE_BLOC
+from classes import joueur, camera, ia, grille, sprites
 
 
 class Mazeflip(object):

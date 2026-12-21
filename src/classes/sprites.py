@@ -2,7 +2,7 @@
 # Alexis CHEVAL, Quentin AMYOT, Constance GANOT, Mathieu ROCANCOURT
 from pygame import Surface
 
-from settings import pygame, TAILLE_BLOC, PATH
+from classes.settings import pygame, TAILLE_BLOC, PATH
 
 vec = pygame.math.Vector2
 

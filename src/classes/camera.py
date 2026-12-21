@@ -3,7 +3,7 @@
 
 import pygame
 
-from settings import DIMENSIONS_ECRAN
+from classes.settings import DIMENSIONS_ECRAN
 
 
 class Camera(pygame.sprite.LayeredUpdates):

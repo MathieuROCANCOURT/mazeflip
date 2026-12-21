@@ -2,7 +2,7 @@
 # Alexis CHEVAL, Quentin AMYOT, Constance GANOT, Mathieu ROCANCOURT
 
 import random
-from settings import TAILLE_BLOC
+from classes.settings import TAILLE_BLOC
 
 """Annulation du mode aléatoire du labyrinthe 0:hexadécimal"""
 random.seed(0)

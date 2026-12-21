@@ -3,7 +3,7 @@
 
 import pygame
 
-from settings import PATH
+from classes.settings import PATH
 
 vec = pygame.math.Vector2
 
