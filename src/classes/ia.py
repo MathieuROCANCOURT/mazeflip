@@ -1,8 +1,10 @@
 # Mazeflip
 # Alexis CHEVAL, Quentin AMYOT, Constance GANOT, Mathieu ROCANCOURT
 
-from solveur import pygame, AStar
-from settings import PATH, TAILLE_BLOC
+import pygame
+
+from classes.solveur import AStar
+from classes.settings import PATH, TAILLE_BLOC
 
 vec = pygame.math.Vector2
 
