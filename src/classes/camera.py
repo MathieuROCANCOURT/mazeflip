@@ -2,11 +2,13 @@
 # Alexis CHEVAL, Quentin AMYOT, Constance GANOT, Mathieu ROCANCOURT
 
 import pygame
-from pygame import *
-from settings import *
+
+from settings import DIMENSIONS_ECRAN
+
 
 class Camera(pygame.sprite.LayeredUpdates):
     """Met à jour les frames en fonction de la position du joueur"""
+
     def __init__(self, target, ia, world_size):
         super().__init__()
         self.target = target
@@ -21,11 +23,11 @@ class Camera(pygame.sprite.LayeredUpdates):
     def update(self, *args):
         super().update(*args)
         if self.target:
-            x = -self.target.rect.center[0] + DIMENSIONS_ECRAN.width/2
-            y = -self.target.rect.center[1] + DIMENSIONS_ECRAN.height/2
+            x = -self.target.rect.center[0] + DIMENSIONS_ECRAN.width / 2
+            y = -self.target.rect.center[1] + DIMENSIONS_ECRAN.height / 2
             self.cam += (pygame.Vector2((x, y)) - self.cam) * 0.05
-            self.cam.x = max(-(self.world_size.width-DIMENSIONS_ECRAN.width), min(0, self.cam.x))
-            self.cam.y = max(-(self.world_size.height-DIMENSIONS_ECRAN.height), min(0, self.cam.y))
+            self.cam.x = max(-(self.world_size.width - DIMENSIONS_ECRAN.width), min(0, self.cam.x))
+            self.cam.y = max(-(self.world_size.height - DIMENSIONS_ECRAN.height), min(0, self.cam.y))
 
     def draw(self, surface):
         spritedict = self.spritedict
