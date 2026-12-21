@@ -1,16 +1,16 @@
 # Mazeflip
 # Alexis CHEVAL, Quentin AMYOT, Constance GANOT, Mathieu ROCANCOURT
 
-import os
 import pygame
-from time import time
-from pygame import *
-from settings import *
-from camera import *
-from ia import *
-from joueur import *
-from sprites import *
-from grille import *
+import random
+
+from settings import DIMENSIONS_ECRAN, PATH, TAILLE_BLOC
+import camera
+import ia
+import joueur
+import sprites
+import grille
+
 
 class Mazeflip(object):
     def __init__(self):
@@ -32,25 +32,26 @@ class Mazeflip(object):
         plateforme_fin = pygame.sprite.Group()
         lignes = 20
         colonnes = 20
-        labyrinthe = Grille(lignes,colonnes)
+        labyrinthe = grille.Grille(lignes, colonnes)
         matrice = labyrinthe.matrice()
 
-        self.joueur = Joueur(plateformes, plateforme_fin, (labyrinthe.vide()[0], labyrinthe.vide()[1]), perso)
-        self.ia = IA(plateformes, plateforme_fin, (labyrinthe.vide()[0], labyrinthe.vide()[1]), matrice, lignes, colonnes, labyrinthe.coord_murs(), labyrinthe.coord_entree(), labyrinthe.coord_sortie())
-        largeur_niveau  = colonnes*TAILLE_BLOC
-        hauteur_niveau = lignes*TAILLE_BLOC
-        self.entities = Camera(self.joueur, self.ia, pygame.Rect(0, 0, largeur_niveau, hauteur_niveau))
+        self.joueur = joueur.Joueur(plateformes, plateforme_fin, (labyrinthe.vide()[0], labyrinthe.vide()[1]), perso)
+        self.ia = ia.IA(plateformes, plateforme_fin, (labyrinthe.vide()[0], labyrinthe.vide()[1]), matrice, lignes,
+                        colonnes, labyrinthe.coord_murs(), labyrinthe.coord_entree(), labyrinthe.coord_sortie())
+        largeur_niveau = colonnes * TAILLE_BLOC
+        hauteur_niveau = lignes * TAILLE_BLOC
+        self.entities = camera.Camera(self.joueur, self.ia, pygame.Rect(0, 0, largeur_niveau, hauteur_niveau))
 
         # Construction du labyrinthe
         x = y = 0
         for row in matrice:
             for col in row:
                 if col == 0 or col == 4:
-                    Platform((x, y), plateformes, self.entities)
+                    sprites.Platform((x, y), plateformes, self.entities)
                 if col == 3:
-                    Fin((x, y), plateforme_fin, self.entities)
-                x += TAILLE_BLOC
-            y += TAILLE_BLOC
+                    sprites.Fin((x, y), plateforme_fin, self.entities)
+                x += grille.TAILLE_BLOC
+            y += grille.TAILLE_BLOC
             x = 0
 
     def boucle(self):
@@ -59,13 +60,13 @@ class Mazeflip(object):
         background = pygame.image.load(PATH + "/data/back.jpg").convert_alpha()
         while 1:
             for e in pygame.event.get():
-                if e.type == QUIT:
+                if e.type == pygame.QUIT:
                     return
-                if e.type == KEYDOWN and e.key == K_ESCAPE:
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                     return
 
                 # Si on appuie sur d, on tourne le labyrinthe de 90° horaire
-                if e.type == KEYDOWN and e.key == K_d :
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_d:
                     self.angle += 90
                     if self.angle >= 360:
                         self.angle = 0
@@ -73,7 +74,7 @@ class Mazeflip(object):
                     self.joueur.anglej(self.angle)
 
                 # Si on appuie sur q, on tourne le labyrinthe de 90° antihoraire
-                if e.type == KEYDOWN and e.key == K_q :
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_q:
                     if self.angle == 0:
                         self.angle = 360
                     self.angle -= 90
@@ -89,7 +90,7 @@ class Mazeflip(object):
                 return
 
             self.entities.update()
-            self.screen.blit(background, (0,0))
+            self.screen.blit(background, (0, 0))
             self.entities.draw(self.screen)
             if self.angle != 0:
                 self.screen.blit(pygame.transform.rotate(self.screen, -self.angle), (0, 0))
@@ -102,16 +103,17 @@ class Mazeflip(object):
         self.last_update = 0
         self.spritesheet = pygame.image.load(PATH + "/data/spritesheet.png").convert_alpha()
         self.logo = pygame.image.load("data/logo.png").convert_alpha()
-        self.frames_feu = [self.get_image(42, 0, 21, 24), self.get_image(42, 24, 21, 24), self.get_image(42, 48, 21, 24), self.get_image(42, 72, 21, 24)]
+        self.frames_feu = [self.get_image(42, 0, 21, 24), self.get_image(42, 24, 21, 24),
+                           self.get_image(42, 48, 21, 24), self.get_image(42, 72, 21, 24)]
         for frame in range(len(self.frames_feu)):
             self.frames_feu[frame] = pygame.transform.scale(self.frames_feu[frame], (700, 700))
         self.screen.fill((0, 0, 0))
 
         while 1:
             for e in pygame.event.get():
-                if e.type == QUIT:
+                if e.type == pygame.QUIT:
                     return
-                if e.type == KEYDOWN and e.key == K_ESCAPE:
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                     return
 
             now = pygame.time.get_ticks()
@@ -120,28 +122,29 @@ class Mazeflip(object):
                 self.last_update = now
                 self.current_frame = (self.current_frame + 1) % len(self.frames_feu)
                 feu = self.frames_feu[self.current_frame]
-                self.screen.blit(feu, (50,50))
-
+                self.screen.blit(feu, (50, 50))
 
             self.screen.blit(self.logo, (800 / 12, 640 / 8))
 
             self.font = pygame.font.Font(PATH + "/data/RobotoCondensed-Bold.ttf", 26)
-            self.texte("Utilisez les touches directionnelles pour vous déplacer.", 22, (255, 255, 255), 800 / 2, 640 / 2)
-            self.texte("Q pour tourner le labyrinthe à gauche et D pour tourner le labyrinthe à droite", 22, (255, 255, 255), 800/2, 640 * 11 / 20)
+            self.texte("Utilisez les touches directionnelles pour vous déplacer.", 22, (255, 255, 255), 800 / 2,
+                       640 / 2)
+            self.texte("Q pour tourner le labyrinthe à gauche et D pour tourner le labyrinthe à droite", 22,
+                       (255, 255, 255), 800 / 2, 640 * 11 / 20)
             self.texte("Cliquez sur votre personnage :", 22, (255, 255, 255), 800 / 2, 640 * 3 / 5)
 
             perso1 = pygame.Surface((21, 21))
             perso2 = pygame.Surface((21, 21))
             perso1.blit(self.spritesheet, (0, 0), (0, 84, 21, 21))
             perso2.blit(self.spritesheet, (0, 0), (21, 84, 21, 21))
-            perso1 = pygame.transform.scale(perso1, (21*8, 21*8))
-            perso2 = pygame.transform.scale(perso2, (21*8, 21*8))
-            perso1.set_colorkey((0,0,0))
-            perso2.set_colorkey((0,0,0))
-            self.screen.blit(perso1, (800 / 4,640 * 3 / 4))
-            self.screen.blit(perso2, (800 / 4 + 21*8*1.5,640 * 3 / 4))
-            perso1_rect = pygame.Rect(800 / 4,640* 3 / 4,21*8,21*8)
-            perso2_rect = pygame.Rect(800 / 4 + 21*8*1.5,640 * 3 / 4,21*8,21*8)
+            perso1 = pygame.transform.scale(perso1, (21 * 8, 21 * 8))
+            perso2 = pygame.transform.scale(perso2, (21 * 8, 21 * 8))
+            perso1.set_colorkey((0, 0, 0))
+            perso2.set_colorkey((0, 0, 0))
+            self.screen.blit(perso1, (800 / 4, 640 * 3 / 4))
+            self.screen.blit(perso2, (800 / 4 + 21 * 8 * 1.5, 640 * 3 / 4))
+            perso1_rect = pygame.Rect(800 / 4, 640 * 3 / 4, 21 * 8, 21 * 8)
+            perso2_rect = pygame.Rect(800 / 4 + 21 * 8 * 1.5, 640 * 3 / 4, 21 * 8, 21 * 8)
 
             if pygame.mouse.get_focused():
                 x, y = pygame.mouse.get_pos()
@@ -172,11 +175,11 @@ class Mazeflip(object):
         """Boucle de l'écran de fin"""
         while 1:
             for e in pygame.event.get():
-                if e.type == QUIT:
+                if e.type == pygame.QUIT:
                     return
-                if e.type == KEYDOWN and e.key == K_ESCAPE:
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                     return
-                if e.type == KEYDOWN and e.key == K_SPACE:
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_SPACE:
                     self.timer = pygame.time.Clock()
                     self.niveau += 1
                     self.construction(self.perso)
@@ -184,34 +187,36 @@ class Mazeflip(object):
                     return
             self.font = pygame.font.Font(PATH + "/data/RobotoCondensed-Bold.ttf", 26)
             if self.niveau != 100:
-                self.texte("Le niveau %d est réussi, appuyez sur espace pour continuer" %self.niveau, 22, (255, 255, 255), 800 / 2, 640 * 3 / 5)
+                self.texte("Le niveau %d est réussi, appuyez sur espace pour continuer" % self.niveau, 22,
+                           (255, 255, 255), 800 / 2, 640 * 3 / 5)
                 pygame.display.flip()
             else:
-                self.texte("Tous les niveaux sont terminés, appuyez sur échap pour fermer le jeu", 22, (255, self.vert, 0), 800 / 2, 640 * 3 / 5)
+                self.texte("Tous les niveaux sont terminés, appuyez sur échap pour fermer le jeu", 22,
+                           (255, self.vert, 0), 800 / 2, 640 * 3 / 5)
                 pygame.display.flip()
                 pygame.time.delay(13)
                 self.couleur += 1
-                if self.couleur >=120:
+                if self.couleur >= 120:
                     self.vert = self.vert - 1
                 else:
                     self.vert += 1
                 if self.couleur == 238:
                     self.couleur = 0
                 for e in pygame.event.get():
-                    if e.type == QUIT:
+                    if e.type == pygame.QUIT:
                         return
-                    if e.type == KEYDOWN and e.key == K_ESCAPE:
+                    if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                         return
 
     def ecran_gameover(self):
         """Boucle de l'écran de fin"""
         while 1:
             for e in pygame.event.get():
-                if e.type == QUIT:
+                if e.type == pygame.QUIT:
                     return
-                if e.type == KEYDOWN and e.key == K_ESCAPE:
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                     return
-                if e.type == KEYDOWN and e.key == K_SPACE:
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_SPACE:
                     self.niveau = 1
                     random.seed(0)
                     self.ecran_start()
@@ -221,16 +226,15 @@ class Mazeflip(object):
             self.texte("Appuyez sur espace pour recommencer", 22, (255, 0, 0), 800 / 2, 640 * 4 / 5)
             pygame.display.flip()
 
-
     def texte(self, text, size, color, x, y):
         """Fonction d'affichage du texte"""
         shadow_offset = 1 + (size // 15)
-        shadow_color = (0,0,0)
+        shadow_color = (0, 0, 0)
         text_surface = self.font.render(text, True, shadow_color)
         text_rect = text_surface.get_rect()
         text_rect.midtop = (x, y)
 
-        self.screen.blit(text_surface, (text_rect.x+shadow_offset, text_rect.y+shadow_offset))
+        self.screen.blit(text_surface, (text_rect.x + shadow_offset, text_rect.y + shadow_offset))
         text_surface = self.font.render(text, True, color)
         self.screen.blit(text_surface, text_rect)
 
