@@ -4,10 +4,11 @@
 import sys
 import os
 
+from classes.main import Mazeflip
+
 # importation des classes
 
 classes = os.path.abspath(os.path.join(os.path.dirname(__file__), 'classes'))
 sys.path.insert(0, classes)
 
-from main import *
 jeu = Mazeflip()
