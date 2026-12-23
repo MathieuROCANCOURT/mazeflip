@@ -112,22 +112,25 @@ Pour voir la documentation de la 1ᵉʳᵉ version du jeu dans le dossier docs e
     │   │   sprites.py  # Affichage des murs et de la sortie
     │           
     └───data # Polices et images pour le jeu
-            back.jpg
-            logo.png
-            logo.xcf
-            portal.png
-            RobotoCondensed-Bold.ttf
-            slkscr.ttf
-            slkscrb.ttf
-            slkscre.ttf
-            slkscreb.ttf
-            spritesheet.png
-            spritesheet.xcf
-            spritesheet0.png
-            spritesheet2.xcf
-            spritesheet3.png
-            spritesheet3.xcf
-            wall.png
+    │    ├───fonts
+    │    │      RobotoCondensed-Bold.ttf
+    │    │      slkscr.ttf
+    │    │      slkscrb.ttf
+    │    │      slkscre.ttf
+    │    │      slkscreb.ttf
+    │    │       
+    │    └───pictures
+    │           back.jpg
+    │           logo.png
+    │           logo.xcf
+    │           portal.png
+    │           spritesheet.png
+    │           spritesheet.xcf
+    │           spritesheet0.png
+    │           spritesheet2.xcf
+    │           spritesheet3.png
+    │           spritesheet3.xcf
+    │           wall.png
             
 ```
 
