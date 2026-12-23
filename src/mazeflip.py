@@ -12,3 +12,4 @@ classes = os.path.abspath(os.path.join(os.path.dirname(__file__), 'classes'))
 sys.path.insert(0, classes)
 
 jeu = Mazeflip()
+jeu.ecran_start()
