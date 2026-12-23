@@ -17,7 +17,6 @@ Un jeu de labyrinthe oø le joueur doit trouver la sortie plus vite qu’un enne
 - 🏗️ [Construit avec](#construit-avec)
 - 📚 [Documentation](#documentation)
 - 🏷️ [Gestion des versions](#gestion-des-versions)
-- 📝 [Licence](#licence)
 
 ## Prérequis
 
