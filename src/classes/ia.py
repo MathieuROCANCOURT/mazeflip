@@ -56,7 +56,7 @@ class IA(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(center=self.pos)  # Rectangle contenant le sprite de l'IA
         self.pos_tuple = self.coord_tuple()  # Position de départ de l'IA (tuple)
 
-    def fildariane(self, pos_tuple):
+    def fil_ariane(self, pos_tuple):
         """Calcul des vecteurs directionnels par A*"""
         self.solveur = AStar()
         self.solveur.init_grid(self.lignes, self.colonnes, self.coord_murs, pos_tuple, self.coord_sortie)
@@ -66,11 +66,11 @@ class IA(pygame.sprite.Sprite):
         self.directvects = self.tupletovects(self.path)
         self.path_pos = 0
 
-    def anglej(self, angle):
+    def angle_j(self, angle):
         """Mutateur d'angle"""
         self.angle = angle
 
-    def finia(self):
+    def fin_ia(self):
         """Getter de fin de jeu"""
         return self.fin
 
@@ -116,7 +116,7 @@ class IA(pygame.sprite.Sprite):
             self.top_depart = True
             self.pixels_depart = self.coord_pixels()
             self.tuple_depart = self.coord_tuple()
-            self.fildariane(self.coord_tuple())
+            self.fil_ariane(self.coord_tuple())
 
         # Si l'IA tombe
         if self.directvects[self.path_pos][0] > 0:
@@ -146,10 +146,10 @@ class IA(pygame.sprite.Sprite):
             self.stuck = False
             self.pixels_depart = self.coord_pixels()
             self.tuple_depart = self.coord_tuple()
-            self.fildariane(self.coord_tuple())
+            self.fil_ariane(self.coord_tuple())
 
         if pygame.time.get_ticks() - self.update_ia >= 3000:
-            self.fildariane(self.coord_tuple())
+            self.fil_ariane(self.coord_tuple())
 
         deplacement = self.directvects[self.path_pos]
 

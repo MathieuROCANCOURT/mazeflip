@@ -206,7 +206,7 @@ class Mazeflip(object):
                     if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                         return
 
-    def ecran_gameover(self):
+    def ecran_game_over(self):
         """Boucle de l'écran de fin"""
         while 1:
             for e in pygame.event.get():
