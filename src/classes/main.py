@@ -7,6 +7,8 @@ import random
 from classes.settings import DIMENSIONS_ECRAN, PATH, TAILLE_BLOC
 from classes import joueur, camera, ia, grille, sprites
 
+FONT_PATH = PATH + "/fonts/RobotoCondensed-Bold.ttf"
+
 
 class Mazeflip(object):
     def __init__(self):
@@ -15,7 +17,7 @@ class Mazeflip(object):
         self.screen = pygame.display.set_mode(DIMENSIONS_ECRAN.size)
         pygame.display.set_caption("Mazeflip")
         pygame.font.init()
-        self.font = pygame.font.Font(PATH + "/data/RobotoCondensed-Bold.ttf", 26)
+        self.font = pygame.font.Font(FONT_PATH, 26)
         self.perso = None
         self.niveau = 1
         self.couleur = 0
@@ -53,7 +55,7 @@ class Mazeflip(object):
     def boucle(self):
         """Boucle principale de jeu"""
         self.angle = 0
-        background = pygame.image.load(PATH + "/data/back.jpg").convert_alpha()
+        background = pygame.image.load(PATH + "/pictures/back.jpg").convert_alpha()
         while 1:
             for e in pygame.event.get():
                 if e.type == pygame.QUIT:
@@ -97,8 +99,8 @@ class Mazeflip(object):
         """Boucle de l'écran start"""
         self.current_frame = 0
         self.last_update = 0
-        self.spritesheet = pygame.image.load(PATH + "/data/spritesheet.png").convert_alpha()
-        self.logo = pygame.image.load("data/logo.png").convert_alpha()
+        self.spritesheet = pygame.image.load(PATH + "/pictures/spritesheet.png").convert_alpha()
+        self.logo = pygame.image.load("pictures/logo.png").convert_alpha()
         self.frames_feu = [self.get_image(42, 0, 21, 24), self.get_image(42, 24, 21, 24),
                            self.get_image(42, 48, 21, 24), self.get_image(42, 72, 21, 24)]
         for frame in range(len(self.frames_feu)):
@@ -122,7 +124,7 @@ class Mazeflip(object):
 
             self.screen.blit(self.logo, (800 / 12, 640 / 8))
 
-            self.font = pygame.font.Font(PATH + "/data/RobotoCondensed-Bold.ttf", 26)
+            self.font = pygame.font.Font(FONT_PATH, 26)
             self.texte("Utilisez les touches directionnelles pour vous déplacer.", 22, (255, 255, 255), 800 / 2,
                        640 / 2)
             self.texte("Q pour tourner le labyrinthe à gauche et D pour tourner le labyrinthe à droite", 22,
@@ -181,7 +183,7 @@ class Mazeflip(object):
                     self.construction(self.perso)
                     self.boucle()
                     return
-            self.font = pygame.font.Font(PATH + "/data/RobotoCondensed-Bold.ttf", 26)
+            self.font = pygame.font.Font(FONT_PATH, 26)
             if self.niveau != 100:
                 self.texte("Le niveau %d est réussi, appuyez sur espace pour continuer" % self.niveau, 22,
                            (255, 255, 255), 800 / 2, 640 * 3 / 5)
@@ -217,7 +219,7 @@ class Mazeflip(object):
                     random.seed(0)
                     self.ecran_start()
                     return
-            self.font = pygame.font.Font(PATH + "/data/RobotoCondensed-Bold.ttf", 40)
+            self.font = pygame.font.Font(FONT_PATH, 40)
             self.texte("GAME OVER", 40, (255, 0, 0), 800 / 2, 640 * 3 / 5)
             self.texte("Appuyez sur espace pour recommencer", 22, (255, 0, 0), 800 / 2, 640 * 4 / 5)
             pygame.display.flip()

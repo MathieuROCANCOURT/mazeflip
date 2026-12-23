@@ -32,7 +32,7 @@ class Joueur(pygame.sprite.Sprite):
         self.platforms = platforms  # Groupe de sprites des plateformes
         self.platforms_fin = platforms_fin  # Groupe de sprites des plateformes
         self.spritesheet = pygame.image.load(
-            PATH + "/data/spritesheet.png").convert_alpha()  # Importation de la spritesheet
+            PATH + "/pictures/spritesheet.png").convert_alpha()  # Importation de la spritesheet
         self.load_images()  # Charge les images des spritesheets dans des tableaux
         self.current_frame = 0  # Frame en cours
         self.last_update = 0  # Decompte des ticks
