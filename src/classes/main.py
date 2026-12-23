@@ -18,11 +18,21 @@ class Mazeflip(object):
         pygame.display.set_caption("Mazeflip")
         pygame.font.init()
         self.font = pygame.font.Font(FONT_PATH, 26)
+        self.timer = pygame.time.Clock()
         self.perso = None
+        self.ia = None
+        self.entities = None
+        self.joueur = None
         self.niveau = 1
         self.couleur = 0
         self.vert = 0
-        self.ecran_start()
+        self.current_frame = 0
+        self.last_update = 0
+        self.spritesheet = pygame.image.load(PATH + "/pictures/spritesheet.png").convert_alpha()
+        self.logo = pygame.image.load(PATH + "/pictures/logo.png").convert_alpha()
+        self.frames_feu = [self.get_image(42, 0, 21, 24), self.get_image(42, 24, 21, 24),
+                           self.get_image(42, 48, 21, 24), self.get_image(42, 72, 21, 24)]
+        self.angle = 0
 
     def construction(self, perso):
         """Construction du niveau"""
@@ -97,12 +107,6 @@ class Mazeflip(object):
 
     def ecran_start(self):
         """Boucle de l'écran start"""
-        self.current_frame = 0
-        self.last_update = 0
-        self.spritesheet = pygame.image.load(PATH + "/pictures/spritesheet.png").convert_alpha()
-        self.logo = pygame.image.load(PATH + "/pictures/logo.png").convert_alpha()
-        self.frames_feu = [self.get_image(42, 0, 21, 24), self.get_image(42, 24, 21, 24),
-                           self.get_image(42, 48, 21, 24), self.get_image(42, 72, 21, 24)]
         for frame in range(len(self.frames_feu)):
             self.frames_feu[frame] = pygame.transform.scale(self.frames_feu[frame], (700, 700))
         self.screen.fill((0, 0, 0))
@@ -115,7 +119,6 @@ class Mazeflip(object):
                     return
 
             now = pygame.time.get_ticks()
-            feu = pygame.Surface((24, 24))
             if now - self.last_update > 150:
                 self.last_update = now
                 self.current_frame = (self.current_frame + 1) % len(self.frames_feu)
