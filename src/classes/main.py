@@ -83,8 +83,8 @@ class Mazeflip(object):
                 self.ecran_fin()
                 return
 
-            if self.ia.finia():
-                self.ecran_gameover()
+            if self.ia.fin_ia():
+                self.ecran_game_over()
                 return
 
             self.entities.update()
@@ -100,7 +100,7 @@ class Mazeflip(object):
         self.current_frame = 0
         self.last_update = 0
         self.spritesheet = pygame.image.load(PATH + "/pictures/spritesheet.png").convert_alpha()
-        self.logo = pygame.image.load("pictures/logo.png").convert_alpha()
+        self.logo = pygame.image.load(PATH + "/pictures/logo.png").convert_alpha()
         self.frames_feu = [self.get_image(42, 0, 21, 24), self.get_image(42, 24, 21, 24),
                            self.get_image(42, 48, 21, 24), self.get_image(42, 72, 21, 24)]
         for frame in range(len(self.frames_feu)):
